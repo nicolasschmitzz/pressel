@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Presente Exclusivo</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f0524,#1a0a3e);overflow:hidden;}
+    .container{text-align:center;width:360px;max-width:90vw;}
+    .gift-box{position:relative;width:180px;height:180px;margin:0 auto 30px;cursor:pointer;transition:transform 0.3s;}
+    .gift-box:hover{transform:scale(1.05);}
+    .gift-body{position:absolute;bottom:0;width:180px;height:130px;background:linear-gradient(135deg,#ec4899,#f43f5e);border-radius:16px;box-shadow:0 10px 30px rgba(236,72,153,0.3);}
+    .gift-ribbon-v{position:absolute;left:50%;transform:translateX(-50%);width:24px;height:100%;background:linear-gradient(180deg,#fbbf24,#f59e0b);z-index:1;}
+    .gift-ribbon-h{position:absolute;top:50%;transform:translateY(-50%);width:100%;height:24px;background:linear-gradient(90deg,#fbbf24,#f59e0b);z-index:1;}
+    .gift-lid{position:absolute;top:0;width:200px;left:-10px;height:60px;background:linear-gradient(135deg,#f43f5e,#ec4899);border-radius:12px;z-index:2;transition:all 0.6s cubic-bezier(0.68,-0.55,0.265,1.55);box-shadow:0 4px 15px rgba(244,63,94,0.3);}
+    .gift-lid-ribbon{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:24px;height:100%;background:linear-gradient(180deg,#fbbf24,#f59e0b);}
+    .gift-bow{position:absolute;top:-28px;left:50%;transform:translateX(-50%);z-index:3;transition:all 0.6s cubic-bezier(0.68,-0.55,0.265,1.55);width:60px;height:36px;}
+    .bow-left,.bow-right{position:absolute;bottom:8px;width:26px;height:22px;background:linear-gradient(135deg,#e11d48,#f43f5e);border-radius:50% 50% 50% 0;}
+    .bow-left{left:0;transform:rotate(45deg);transform-origin:right bottom;box-shadow:-2px -2px 4px rgba(0,0,0,0.15);}
+    .bow-right{right:0;transform:rotate(-45deg) scaleX(-1);transform-origin:left bottom;box-shadow:2px -2px 4px rgba(0,0,0,0.15);}
+    .bow-center{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:16px;height:16px;background:linear-gradient(135deg,#be123c,#e11d48);border-radius:50%;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,0.3);}
+    .bow-knot-left,.bow-knot-right{position:absolute;bottom:10px;width:14px;height:12px;background:linear-gradient(135deg,#e11d48,#fb7185);border-radius:50% 0 50% 50%;}
+    .bow-knot-left{left:6px;transform:rotate(20deg);}
+    .bow-knot-right{right:6px;transform:rotate(-20deg) scaleX(-1);}
+    .opened .gift-lid{transform:translateY(-80px) rotate(-25deg);opacity:0;}
+    .opened .gift-bow{transform:translateX(-50%) translateY(-80px) scale(0);opacity:0;}
+    .hint{color:#c084fc;font-size:16px;font-weight:600;margin-bottom:10px;}
+    .hint-sub{color:rgba(192,132,252,0.5);font-size:13px;margin-bottom:30px;}
+    .reveal{display:none;text-align:center;animation:fadeUp 0.5s ease-out;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+    .reveal h2{color:#fff;font-size:24px;font-weight:800;margin-bottom:8px;}
+    .reveal p{color:rgba(255,255,255,0.6);font-size:14px;margin-bottom:24px;}
+    .cta-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;background:linear-gradient(135deg,#0088cc,#00aaff);color:#fff;border:none;border-radius:16px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(0,136,204,0.4);transition:all 0.3s ease;text-decoration:none;}
+    .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,136,204,0.6);}
+    .tg-icon{width:22px;height:22px;flex-shrink:0;}
+    .confetti{position:fixed;top:-10px;pointer-events:none;z-index:100;}
+    @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="gift-box" id="giftBox" onclick="openGift()">
+      <div class="gift-body">
+        <div class="gift-ribbon-v"></div>
+        <div class="gift-ribbon-h"></div>
+      </div>
+      <div class="gift-lid">
+        <div class="gift-lid-ribbon"></div>
+      </div>
+      <div class="gift-bow">
+        <div class="bow-knot-left"></div>
+        <div class="bow-knot-right"></div>
+        <div class="bow-left"></div>
+        <div class="bow-right"></div>
+        <div class="bow-center"></div>
+      </div>
+    </div>
+    <div id="hintText">
+      <p class="hint">Toque para abrir</p>
+      <p class="hint-sub">Voce recebeu um presente exclusivo</p>
+    </div>
+    <div class="reveal" id="reveal">
+      <h2>&#127881; Seu presente esta pronto!</h2>
+      <p>Acesse agora pelo Telegram e receba seu conteudo exclusivo</p>
+      <a class="cta-btn" href="https://t.me/clube_das_loirinhasss_bot" target="_blank" rel="noopener noreferrer">
+        <svg class="tg-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.697l-2.948-.924c-.64-.203-.657-.64.135-.954l11.57-4.461c.537-.194 1.006.131.967.863z" fill="white"/>
+        </svg>
+        Abrir no Telegram
+      </a>
+    </div>
+  </div>
+  <script>
+    function openGift() {
+      var box = document.getElementById('giftBox');
+      var hint = document.getElementById('hintText');
+      var reveal = document.getElementById('reveal');
+      if (box.classList.contains('opened')) return;
+      box.classList.add('opened');
+      hint.style.transition = 'opacity 0.4s';
+      hint.style.opacity = '0';
+      launchConfetti();
+      setTimeout(function() { hint.style.display = 'none'; reveal.style.display = 'block'; }, 600);
+    }
+    function launchConfetti() {
+      var colors = ['#ec4899','#f43f5e','#fbbf24','#c084fc','#00aaff','#10b981','#f97316'];
+      for (var i = 0; i < 60; i++) {
+        (function(idx){ setTimeout(function(){ createConfettiPiece(colors); }, idx * 30); })(i);
+      }
+    }
+    function createConfettiPiece(colors) {
+      var el = document.createElement('div');
+      el.classList.add('confetti');
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.width = (Math.random() * 10 + 6) + 'px';
+      el.style.height = (Math.random() * 6 + 4) + 'px';
+      el.style.background = colors[Math.floor(Math.random() * colors.length)];
+      el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      el.style.opacity = '1';
+      var duration = Math.random() * 2 + 1.5;
+      el.style.animation = 'fall ' + duration + 's ease-out forwards';
+      document.body.appendChild(el);
+      setTimeout(function(){ el.remove(); }, duration * 1000);
+    }
+  </script>
+</body>
+</html>
